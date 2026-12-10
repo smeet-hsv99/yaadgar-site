@@ -50,6 +50,32 @@
     });
   }
 
+  // Scroll reveal: show each .reveal block as it comes into view.
+  var items = document.querySelectorAll('.reveal');
+  if (items.length) {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      items.forEach(function (el) { io.observe(el); });
+    } else {
+      items.forEach(function (el) { el.classList.add('in'); });
+    }
+  }
+
+  // A soft shadow under the header once the page is scrolled.
+  var head = document.querySelector('.site-header');
+  if (head) {
+    var onScroll = function () { head.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
   // Current year in the footer.
   var year = document.querySelector('.year');
   if (year) year.textContent = String(new Date().getFullYear());
