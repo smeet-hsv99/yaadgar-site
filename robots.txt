@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://smeet-hsv99.github.io/yaadgar-site/sitemap.xml
