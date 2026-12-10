@@ -68,12 +68,26 @@
     }
   }
 
-  // A soft shadow under the header once the page is scrolled.
+  // A soft shadow under the header, and the Back to top button, once the page is scrolled.
   var head = document.querySelector('.site-header');
-  if (head) {
-    var onScroll = function () { head.classList.toggle('scrolled', window.scrollY > 8); };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+  var toTop = document.querySelector('.to-top');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (toTop) toTop.hidden = false;
+  var onScroll = function () {
+    var y = window.scrollY || window.pageYOffset;
+    if (head) head.classList.toggle('scrolled', y > 8);
+    if (toTop) toTop.classList.toggle('show', y > 500);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      // Keep keyboard users at the top of the page too.
+      var brand = document.querySelector('.brand');
+      if (brand) brand.focus({ preventScroll: true });
+    });
   }
 
   // Current year in the footer.
